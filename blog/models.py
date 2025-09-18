@@ -14,6 +14,10 @@ class Post(models.Model):
     title = models.CharField(max_length=200, unique=True)
     slug = models.SlugField(max_length=200, unique=True, blank=True)
     author = models.ForeignKey(User, on_delete=models.CASCADE, related_name='blog_posts')
+    
+    # New field for SEO and OG tags
+    meta_description = models.TextField(max_length=160, blank=True, null=True, help_text="A concise summary for SEO and social sharing (around 155-160 characters).")
+
     # The main content of the article, using the rich text editor.
     content = RichTextField()
     # New field for the article's main image.

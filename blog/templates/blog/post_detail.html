@@ -1,5 +1,26 @@
 {% extends "blog/base.html" %}
 
+{% block extra_head %}
+    <meta name="description" content="{{ post.meta_description|default:post.content|striptags|truncatewords:25 }}">
+    <meta name="keywords" content="{{ post.tags.all|join:', ' }}">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ post.title }}">
+    <meta property="og:description" content="{{ post.meta_description|default:post.content|striptags|truncatewords:25 }}">
+    {% if post.featured_image %}
+    <meta property="og:image" content="{{ request.build_absolute_uri(post.featured_image.url) }}">
+    {% endif %}
+    <meta property="og:url" content="{{ request.build_absolute_uri(post.get_absolute_url) }}">
+    <meta property="og:site_name" content="Khobordari">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ post.title }}">
+    <meta name="twitter:description" content="{{ post.meta_description|default:post.content|striptags|truncatewords:25 }}">
+    {% if post.featured_image %}
+    <meta name="twitter:image" content="{{ request.build_absolute_uri(post.featured_image.url) }}">
+    {% endif %}
+{% endblock %}
+
 {% block content %}
     <article class="bg-white p-6 md:p-10 rounded-xl shadow-lg max-w-4xl mx-auto border border-gray-200">
         {% if post.featured_image %}
@@ -10,7 +31,7 @@
             <h1 class="text-3xl md:text-5xl font-bold font-serif text-gray-900 mb-4">{{ post.title }}</h1>
             <p class="text-gray-600 text-lg">
                 By {{ post.author.username }} on {{ post.created_at|date:"F d, Y" }}
-            p>
+            </p>
         </header>
         
         <div class="post-content text-lg leading-relaxed">
@@ -32,4 +53,3 @@
     </div>
 
 {% endblock %}
-
