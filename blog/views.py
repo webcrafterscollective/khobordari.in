@@ -10,7 +10,6 @@ def post_list(request, tag_slug=None):
     posts = Post.objects.all()
     tag = None
     
-    # This fetches all tags that are currently in use.
     all_tags = Tag.objects.all()
 
     if tag_slug:
@@ -20,7 +19,7 @@ def post_list(request, tag_slug=None):
     context = {
         'posts': posts,
         'tag': tag,
-        'all_tags': all_tags # Pass all tags to the template
+        'all_tags': all_tags
     }
     return render(request, 'blog/post_list.html', context)
 
@@ -28,10 +27,20 @@ def post_detail(request, slug):
     """
     View to display a single post identified by its unique slug.
     """
-    # get_object_or_404 is a handy shortcut to get an object or raise a 404 error if not found.
     post = get_object_or_404(Post, slug=slug)
+    
+    # --- Start of New Code ---
+    # Build absolute URIs for the OG tags
+    absolute_post_url = request.build_absolute_uri(post.get_absolute_url())
+    absolute_image_url = ''
+    if post.featured_image:
+        absolute_image_url = request.build_absolute_uri(post.featured_image.url)
+    # --- End of New Code ---
+        
     context = {
         'post': post,
+        # --- Add the new URLs to the context ---
+        'absolute_post_url': absolute_post_url,
+        'absolute_image_url': absolute_image_url,
     }
     return render(request, 'blog/post_detail.html', context)
-

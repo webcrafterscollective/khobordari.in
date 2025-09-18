@@ -8,20 +8,21 @@
     <meta property="og:title" content="{{ post.title }}">
     <meta property="og:description" content="{{ post.meta_description|default:post.content|striptags|truncatewords:25 }}">
     {% if post.featured_image %}
-    <meta property="og:image" content="{{ request.build_absolute_uri(post.featured_image.url) }}">
+    <meta property="og:image" content="{{ absolute_image_url }}">
     {% endif %}
-    <meta property="og:url" content="{{ request.build_absolute_uri(post.get_absolute_url) }}">
+    <meta property="og:url" content="{{ absolute_post_url }}">
     <meta property="og:site_name" content="Khobordari">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ post.title }}">
     <meta name="twitter:description" content="{{ post.meta_description|default:post.content|striptags|truncatewords:25 }}">
     {% if post.featured_image %}
-    <meta name="twitter:image" content="{{ request.build_absolute_uri(post.featured_image.url) }}">
+    <meta name="twitter:image" content="{{ absolute_image_url }}">
     {% endif %}
 {% endblock %}
 
 {% block content %}
+    {# ... The rest of your template remains the same ... #}
     <article class="bg-white p-6 md:p-10 rounded-xl shadow-lg max-w-4xl mx-auto border border-gray-200">
         {% if post.featured_image %}
             <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="w-full h-auto object-cover rounded-lg mb-8">

@@ -84,8 +84,12 @@ WSGI_APPLICATION = 'webmag.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'webmag',                 # From your list of databases
+        'USER': 'webmag_user',            # From your list of roles
+        'PASSWORD': 'B811f#753**', # 👈 You must add the correct password here
+        'HOST': 'localhost',              # This is usually correct
+        'PORT': '5432',                   # Default PostgreSQL port
     }
 }
 
